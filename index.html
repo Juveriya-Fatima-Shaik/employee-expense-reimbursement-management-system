@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Expense & Reimbursement Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            💼 ExpensePro
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#expenses">Expenses</a></li>
+            <li><a href="#claims">Claims</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Employee Expense Management System</h1>
+
+            <p>
+                Submit, track and manage employee expenses
+                and reimbursements easily.
+            </p>
+
+            <a href="#expenses" class="btn">
+                Submit Expense
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Dashboard -->
+    <section class="dashboard" id="dashboard">
+
+        <h2>Expense Dashboard</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <span>💰</span>
+                <h3>Total Expenses</h3>
+                <h2 id="totalExpenses">₹0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <span>⏳</span>
+                <h3>Pending Claims</h3>
+                <h2 id="pendingClaims">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <span>✅</span>
+                <h3>Approved Claims</h3>
+                <h2 id="approvedClaims">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <span>❌</span>
+                <h3>Rejected Claims</h3>
+                <h2 id="rejectedClaims">0</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Expense Form -->
+    <section class="expenses" id="expenses">
+
+        <h2>Submit New Expense</h2>
+
+        <div class="form-container">
+
+            <form id="expenseForm">
+
+                <label for="employeeName">
+                    Employee Name
+                </label>
+
+                <input
+                    type="text"
+                    id="employeeName"
+                    placeholder="Enter employee name"
+                    required
+                >
+
+
+                <label for="employeeId">
+                    Employee ID
+                </label>
+
+                <input
+                    type="text"
+                    id="employeeId"
+                    placeholder="Enter employee ID"
+                    required
+                >
+
+
+                <label for="expenseCategory">
+                    Expense Category
+                </label>
+
+                <select id="expenseCategory" required>
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="Travel">
+                        Travel
+                    </option>
+
+                    <option value="Food">
+                        Food
+                    </option>
+
+                    <option value="Accommodation">
+                        Accommodation
+                    </option>
+
+                    <option value="Office Supplies">
+                        Office Supplies
+                    </option>
+
+                    <option value="Training">
+                        Training
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+
+                <label for="expenseAmount">
+                    Expense Amount
+                </label>
+
+                <input
+                    type="number"
+                    id="expenseAmount"
+                    placeholder="Enter amount"
+                    min="1"
+                    required
+                >
+
+
+                <label for="expenseDate">
+                    Expense Date
+                </label>
+
+                <input
+                    type="date"
+                    id="expenseDate"
+                    required
+                >
+
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Enter expense description"
+                    rows="4"
+                    required
+                ></textarea>
+
+
+                <button type="submit">
+                    Submit Expense Claim
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Expense Claims -->
+    <section class="claims" id="claims">
+
+        <h2>Expense Claims</h2>
+
+        <!-- Search -->
+        <input
+            type="text"
+            id="searchExpense"
+            placeholder="Search by employee name..."
+        >
+
+
+        <!-- Expense Table -->
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Employee</th>
+                        <th>ID</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="expenseTable">
+
+                    <tr>
+
+                        <td>Rahul Kumar</td>
+
+                        <td>EMP001</td>
+
+                        <td>Travel</td>
+
+                        <td>₹5,000</td>
+
+                        <td>2026-08-10</td>
+
+                        <td>Business trip</td>
+
+                        <td class="approved">
+                            Approved
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Priya Sharma</td>
+
+                        <td>EMP002</td>
+
+                        <td>Food</td>
+
+                        <td>₹1,500</td>
+
+                        <td>2026-08-12</td>
+
+                        <td>Client meeting</td>
+
+                        <td class="pending">
+                            Pending
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Reimbursement Process -->
+    <section class="process">
+
+        <h2>Reimbursement Process</h2>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+
+                <div class="number">
+                    1
+                </div>
+
+                <h3>Submit Claim</h3>
+
+                <p>
+                    Employee submits expense details.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="number">
+                    2
+                </div>
+
+                <h3>Manager Review</h3>
+
+                <p>
+                    Manager checks the expense claim.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="number">
+                    3
+                </div>
+
+                <h3>Approval</h3>
+
+                <p>
+                    Approved claims are processed.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="number">
+                    4
+                </div>
+
+                <h3>Reimbursement</h3>
+
+                <p>
+                    Employee receives the reimbursement.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <h2>Contact Finance Department</h2>
+
+        <p>
+            📧 Email: finance@company.com
+        </p>
+
+        <p>
+            📞 Phone: +91 9876543210
+        </p>
+
+        <p>
+            🏢 Corporate Finance Department
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 ExpensePro |
+            Employee Expense & Reimbursement Management System
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

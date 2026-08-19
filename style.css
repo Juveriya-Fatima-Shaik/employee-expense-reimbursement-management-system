@@ -1,0 +1,479 @@
+/* =========================================
+   EMPLOYEE EXPENSE MANAGEMENT SYSTEM
+   STYLE.CSS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: #14213d;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fca311;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #14213d, #1d3557);
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #e5e7eb;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #fca311;
+    color: #14213d;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard {
+    padding: 70px 8%;
+}
+
+.dashboard h2,
+.expenses h2,
+.claims h2,
+.process h2,
+.contact h2 {
+    text-align: center;
+    color: #14213d;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+}
+
+.dashboard-card span {
+    font-size: 35px;
+}
+
+.dashboard-card h3 {
+    margin: 10px 0;
+    color: #555;
+    font-size: 17px;
+}
+
+.dashboard-card h2 {
+    color: #fca311;
+    font-size: 30px;
+    margin: 0;
+}
+
+
+/* =========================================
+   EXPENSE FORM
+========================================= */
+
+.expenses {
+    background: white;
+    padding: 70px 8%;
+}
+
+.form-container {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+#expenseForm {
+    display: grid;
+    gap: 10px;
+}
+
+#expenseForm label {
+    font-weight: bold;
+    color: #14213d;
+    margin-top: 8px;
+}
+
+#expenseForm input,
+#expenseForm select,
+#expenseForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+#expenseForm input:focus,
+#expenseForm select:focus,
+#expenseForm textarea:focus {
+    border-color: #fca311;
+    box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.15);
+}
+
+#expenseForm textarea {
+    resize: vertical;
+}
+
+#expenseForm button {
+    margin-top: 15px;
+    padding: 15px;
+    background: #14213d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#expenseForm button:hover {
+    background: #fca311;
+    color: #14213d;
+}
+
+
+/* =========================================
+   EXPENSE CLAIMS
+========================================= */
+
+.claims {
+    padding: 70px 8%;
+}
+
+#searchExpense {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 30px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+#searchExpense:focus {
+    border-color: #fca311;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+th {
+    background: #14213d;
+    color: white;
+    padding: 16px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+.approved {
+    color: #198754;
+    font-weight: bold;
+}
+
+.pending {
+    color: #fca311;
+    font-weight: bold;
+}
+
+.rejected {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   REIMBURSEMENT PROCESS
+========================================= */
+
+.process {
+    padding: 70px 8%;
+    background: white;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.process-card {
+    background: #f8f9fa;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.process-card:hover {
+    transform: translateY(-7px);
+}
+
+.number {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fca311;
+    color: #14213d;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.process-card h3 {
+    color: #14213d;
+    margin-bottom: 10px;
+}
+
+.process-card p {
+    color: #666;
+}
+
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact {
+    padding: 70px 8%;
+    background: #14213d;
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #fca311;
+}
+
+.contact p {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: #0b132b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .dashboard-grid,
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .dashboard,
+    .expenses,
+    .claims,
+    .process,
+    .contact {
+        padding: 50px 5%;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .dashboard-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .dashboard h2,
+    .expenses h2,
+    .claims h2,
+    .process h2,
+    .contact h2 {
+        font-size: 27px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+}
